@@ -90,4 +90,4 @@ Consult `docs/DESIGN-STYLE.md` for the full spec. Critical rules when adding UI:
 
 ### Deploy
 
-Push to `main` triggers `.github/workflows/deploy.yml` (Bun install → `next build` → scp `out/` to remote, wiping target dir except `.user.ini`). `.github/workflows/release-dist.yml` creates a `dist.zip` release asset. Local deploys use `scripts/sync-out.sh` with `.env` vars (`OUT_SYNC_*`).
+Push to `main` triggers `.github/workflows/deploy.yml` (Bun install → `next build` → incremental rsync of `out/` over SSH, preserving root `.user.ini` and deleting stale files after transfer). `.github/workflows/release-dist.yml` creates a `dist.zip` release asset. Local deploys use `scripts/sync-out.sh` with `.env` vars (`OUT_SYNC_*`).

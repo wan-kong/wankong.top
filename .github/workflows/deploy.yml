@@ -46,12 +46,12 @@ jobs:
             exit 1
           fi
 
-          if [[ "$OUT_SYNC_PATH" == "/" || "$OUT_SYNC_PATH" == "." ]]; then
+          if [[ "$OUT_SYNC_PATH" != /* || "$OUT_SYNC_PATH" =~ (^|/)\.{1,2}(/|$) || "$OUT_SYNC_PATH" =~ ^/+$ ]]; then
             echo "Refusing to sync to unsafe remote path: $OUT_SYNC_PATH"
             exit 1
           fi
 
-          test -d out
+          test -s out/index.html
 
           SSH_DIR="$(mktemp -d)"
           KEY_FILE="$SSH_DIR/id"
@@ -68,26 +68,19 @@ jobs:
             -o IdentitiesOnly=yes
             -o PasswordAuthentication=no
           )
-          SCP_OPTS=(
-            -P "$OUT_SYNC_PORT"
-            -i "$KEY_FILE"
-            -o IdentitiesOnly=yes
-            -o PasswordAuthentication=no
-          )
 
           if [[ -n "$OUT_SYNC_KNOWN_HOSTS" ]]; then
             printf '%s\n' "$OUT_SYNC_KNOWN_HOSTS" > "$KNOWN_HOSTS"
             SSH_OPTS+=(-o "UserKnownHostsFile=$KNOWN_HOSTS" -o StrictHostKeyChecking=yes)
-            SCP_OPTS+=(-o "UserKnownHostsFile=$KNOWN_HOSTS" -o StrictHostKeyChecking=yes)
           else
             echo "::warning::OUT_SYNC_KNOWN_HOSTS not set — host key is not pinned (MITM risk)"
             SSH_OPTS+=(-o StrictHostKeyChecking=accept-new)
-            SCP_OPTS+=(-o StrictHostKeyChecking=accept-new)
           fi
 
           REMOTE="$OUT_SYNC_USER@$OUT_SYNC_HOST"
 
-          echo "Syncing out/ to $REMOTE:$OUT_SYNC_PATH"
-          ssh "${SSH_OPTS[@]}" "$REMOTE" \
-            "mkdir -p '$OUT_SYNC_PATH' && find '$OUT_SYNC_PATH' -mindepth 1 -maxdepth 1 ! -name '.user.ini' -exec rm -rf {} +"
-          scp "${SCP_OPTS[@]}" -r out/. "$REMOTE:$OUT_SYNC_PATH/"
+          # Fresh builds change mtimes even when the file contents are identical.
+          rsync -rcz --stats --mkpath --delay-updates --delete-delay \
+            --exclude='/.user.ini' \
+            -e "ssh ${SSH_OPTS[*]}" \
+            out/ "$REMOTE:$OUT_SYNC_PATH/"
