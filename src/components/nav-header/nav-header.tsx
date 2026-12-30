@@ -1,6 +1,5 @@
 import type { Route } from "next";
 import Link from "next/link";
-import { BlogBackLink } from "@/components/nav-header/blog-back-link";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -34,7 +33,6 @@ export const NavHeader = () => {
 					<Link href="/" aria-label="Wankong 首页">
 						{/* <Logo /> */}
 					</Link>
-					<BlogBackLink />
 				</div>
 				<nav className="flex items-center justify-center gap-1 sm:gap-2">
 					{NavList.map((item) => (

@@ -70,13 +70,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 	const content = await renderMdx(post.content, post.slug);
 
 	return (
-		<article className="mx-auto min-h-screen max-w-5xl px-4 sm:px-6">
+		<article className="mx-auto min-h-screen max-w-3xl px-4 sm:px-6">
 			<BlogPostHeader post={post} />
-			<div className="relative mt-6">
+			<div className="relative mt-8">
 				<div className="blog-enter prose prose-neutral dark:prose-invert prose-img:my-0 max-w-none prose-headings:scroll-mt-24 prose-pre:rounded-none prose-pre:border prose-pre:border-border prose-a:underline prose-a:underline-offset-4">
 					{content}
 				</div>
-				<aside className="absolute top-0 bottom-0 left-full ml-8 hidden w-56 xl:block">
+				<aside className="absolute top-0 bottom-0 left-full ml-12 hidden w-52 xl:block">
 					<TableOfContents items={toc} />
 				</aside>
 			</div>

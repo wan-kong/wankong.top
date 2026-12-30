@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
 	Doto,
 	Geist_Mono,
+	Inter,
 	JetBrains_Mono,
 	Space_Grotesk,
 	Space_Mono,
@@ -11,12 +12,18 @@ import Script from "next/script";
 import { ThemeProvider } from "@/contexts/theme-provider";
 import { cn } from "@/lib/utils";
 
+const sansFont = Inter({
+	subsets: ["latin"],
+	variable: "--font-sans",
+});
+
 const jetbrainsMono = JetBrains_Mono({
 	subsets: ["latin"],
 	variable: "--font-mono",
 });
 
-const _geistMono = Geist_Mono({
+const geistMono = Geist_Mono({
+	subsets: ["latin"],
 	variable: "--font-code",
 });
 
@@ -53,9 +60,11 @@ export default function RootLayout({
 			className={cn(
 				"h-full",
 				"antialiased",
+				sansFont.variable,
 				displayFont.variable,
 				uiFont.variable,
 				dataFont.variable,
+				geistMono.variable,
 				"font-mono",
 				jetbrainsMono.variable,
 			)}

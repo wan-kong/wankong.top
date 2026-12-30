@@ -6,9 +6,19 @@
 @plugin "@tailwindcss/typography";
 
 @theme inline {
-	--font-ui: var(--font-ui);
+	--font-sans:
+		var(--font-sans), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+		"Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+	--font-ui:
+		var(--font-ui), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+		"Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
 	--font-display: var(--font-display);
-	--font-data: var(--font-data);
+	--font-data:
+		var(--font-data), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+		ui-monospace, SFMono-Regular, monospace;
+	--font-mono:
+		var(--font-mono), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+		ui-monospace, SFMono-Regular, monospace;
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
@@ -90,7 +100,8 @@
 	--sidebar-accent-foreground: oklch(0.205 0 0);
 	--sidebar-border: oklch(0.922 0 0);
 	--sidebar-ring: oklch(0.708 0 0);
-	--font-code: "Geist Mono", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+	--font-code:
+		"Geist Mono", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
 }
 
 .dark {
@@ -135,26 +146,104 @@
 	}
 	body {
 		@apply bg-background text-foreground;
+		text-autospace: normal;
 	}
 	html {
 		@apply font-mono;
 	}
 }
 
-@layer components {
+@layer utilities {
 	.prose {
+		@apply font-sans;
+		overflow-wrap: break-word;
+		text-autospace: normal;
+	}
+
+	.prose > p,
+	.prose > ul,
+	.prose > ol,
+	.prose > blockquote,
+	.prose > h2,
+	.prose > h3,
+	.prose > h4,
+	.prose > hr {
+		max-width: 40ic;
+	}
+
+	.prose h1,
+	.prose h2,
+	.prose h3,
+	.prose h4 {
+		@apply font-ui;
+		text-wrap: balance;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.prose > h2 {
+		margin-top: 2.75rem;
+		margin-bottom: 0.875rem;
+		line-height: 1.3;
+		letter-spacing: -0.015em;
+	}
+
+	.prose > h3 {
+		margin-top: 2rem;
+		margin-bottom: 0.625rem;
+		line-height: 1.38;
+		letter-spacing: -0.01em;
+	}
+
+	.prose > h4 {
+		margin-top: 1.5rem;
+		margin-bottom: 0.5rem;
+		line-height: 1.45;
+	}
+
+	.prose > p,
+	.prose > ul li,
+	.prose > ol li {
+		text-wrap: pretty;
 		overflow-wrap: break-word;
 	}
 
-	.prose :where(p, li, blockquote, td, th, a) {
+	.prose > p {
+		margin-top: 1.05em;
+		margin-bottom: 1.05em;
+		line-height: 1.75;
+	}
+
+	.prose > blockquote {
+		font-style: normal;
+		border-left-width: 2px;
+		border-left-color: color-mix(in oklch, var(--foreground) 30%, transparent);
+		color: var(--muted-foreground);
+		overflow-wrap: break-word;
+	}
+
+	.prose > blockquote p:first-of-type::before,
+	.prose > blockquote p:last-of-type::after {
+		content: none;
+	}
+
+	.prose > p a,
+	.prose > ul a,
+	.prose > ol a,
+	.prose td,
+	.prose th {
 		overflow-wrap: anywhere;
 		word-break: break-word;
 	}
 
 	.prose :not(pre) > code {
-		@apply rounded-none border border-border bg-muted px-1 py-0.5;
+		@apply rounded-none border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.875em] font-normal;
 		overflow-wrap: anywhere;
 		word-break: break-word;
+	}
+
+	.prose :not(pre) > code::before,
+	.prose :not(pre) > code::after {
+		content: none;
 	}
 
 	.prose pre.shiki code,
