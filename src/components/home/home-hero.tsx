@@ -7,7 +7,12 @@ import { EncryptedText } from "@/components/ui/encrypted-text";
 import { cn } from "@/lib/utils";
 import { UserAvatar } from "../user-avatar/UserAvatar";
 
-const HERO_DESCRIPTION = "只有你也想见我的时候，我们的相遇才有意义。";
+const HERO_DESCRIPTION_PARTS = [
+	{ text: "只有你也想见我的时候", delay: 0, desktopOnly: false },
+	{ text: "，", delay: 500, desktopOnly: true },
+	{ text: "我们的相遇才有意义", delay: 550, desktopOnly: false },
+	{ text: "。", delay: 1000, desktopOnly: true },
+] as const;
 
 function HeroUserAvatar({ className }: HTMLAttributes<HTMLDivElement>) {
 	return (
@@ -15,22 +20,33 @@ function HeroUserAvatar({ className }: HTMLAttributes<HTMLDivElement>) {
 			<UserAvatar></UserAvatar>
 
 			<div className="my-5">
-				<div className="relative font-mono">
-					<SplittingText
-						text={HERO_DESCRIPTION}
-						aria-hidden="true"
-						className="block max-w-2xl font-semibold text-neutral-200 text-xl leading-tight sm:text-2xl dark:text-neutral-800"
-						disableAnimation
-					/>
-					<SplittingText
-						text={HERO_DESCRIPTION}
-						className="absolute inset-0 max-w-2xl font-semibold text-xl leading-tight sm:text-2xl"
-						type="chars"
-						inView
-						initial={{ y: 0, opacity: 0, x: 0, filter: "blur(10px)" }}
-						animate={{ y: 0, opacity: 1, x: 0, filter: "blur(0px)" }}
-						transition={{ duration: 0.4, ease: "easeOut" }}
-					/>
+				<div className="flex max-w-2xl flex-col items-start gap-1 text-left font-semibold font-ui text-xl leading-relaxed tracking-tight sm:flex-row sm:flex-wrap sm:gap-0 sm:font-mono sm:text-2xl sm:leading-tight sm:tracking-normal">
+					{HERO_DESCRIPTION_PARTS.map((part) => (
+						<span
+							key={part.text}
+							className={cn(
+								"relative",
+								part.desktopOnly ? "hidden sm:inline-block" : "inline-block",
+							)}
+						>
+							<SplittingText
+								text={part.text}
+								aria-hidden="true"
+								className="block text-neutral-200 dark:text-neutral-800"
+								disableAnimation
+							/>
+							<SplittingText
+								text={part.text}
+								className="absolute inset-0"
+								type="chars"
+								delay={part.delay}
+								inView
+								initial={{ y: 0, opacity: 0, x: 0, filter: "blur(10px)" }}
+								animate={{ y: 0, opacity: 1, x: 0, filter: "blur(0px)" }}
+								transition={{ duration: 0.4, ease: "easeOut" }}
+							/>
+						</span>
+					))}
 				</div>
 			</div>
 		</div>

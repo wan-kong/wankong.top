@@ -10,25 +10,25 @@ export function FeaturedProductCard({ product }: { product: Product }) {
 	return (
 		<Link
 			href={`/products#${product.slug}`}
-			className="group grid min-h-48 border border-border bg-card p-4 transition-[border-color,background-color] hover:border-foreground/35 hover:bg-muted/50"
+			className="group grid border border-border bg-card p-4 transition-[border-color,background-color] hover:border-foreground/35 hover:bg-muted/50 sm:min-h-48"
 		>
-			<header className="flex items-start justify-between gap-3">
-				<div>
+			<header className="flex items-center justify-between gap-3 sm:items-start">
+				<div className="flex min-w-0 items-center gap-3 sm:block">
 					<ProductIcon
 						product={product}
-						className="mb-4 size-9"
+						className="size-9 sm:mb-4"
 						iconClassName="size-4"
 					/>
-					<h3 className="font-medium font-ui leading-tight transition-colors group-hover:text-foreground">
+					<h3 className="min-w-0 font-medium font-ui leading-tight transition-colors group-hover:text-foreground">
 						{product.name}
 					</h3>
 				</div>
 				<ProductStatus product={product} />
 			</header>
-			<p className="mt-5 max-w-[18rem] text-muted-foreground text-sm leading-6">
+			<p className="mt-3 text-muted-foreground text-sm leading-6 sm:mt-5 sm:max-w-[18rem]">
 				{product.tagline}
 			</p>
-			<RiArrowRightUpLine className="group-hover:-translate-y-0.5 mt-auto size-4 self-end justify-self-end text-muted-foreground opacity-45 transition-[color,opacity,transform] group-hover:translate-x-0.5 group-hover:text-foreground group-hover:opacity-100" />
+			<RiArrowRightUpLine className="group-hover:-translate-y-0.5 mt-auto hidden size-4 self-end justify-self-end text-muted-foreground opacity-45 transition-[color,opacity,transform] group-hover:translate-x-0.5 group-hover:text-foreground group-hover:opacity-100 sm:block" />
 		</Link>
 	);
 }
